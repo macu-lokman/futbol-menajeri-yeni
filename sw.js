@@ -1,5 +1,5 @@
 // Çevrimdışı oynamak için: önce internetten en yeni sürümü dener, yoksa önbellekteki sürümü açar.
-const CACHE = 'futbol-menajeri-2-v2';
+const CACHE = 'futbol-menajeri-2-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // sesler ilk çalındıklarında önbelleğe girer
 self.addEventListener('install', e => {
