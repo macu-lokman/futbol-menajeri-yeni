@@ -1,9 +1,6 @@
 // Çevrimdışı oynamak için: önce internetten en yeni sürümü dener, yoksa önbellekteki sürümü açar.
-const CACHE = 'futbol-menajeri-2-v1';
-const FILES = ['./', './index.html', './stil.css', './ek.css', './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './veri/ligler.js', './veri/ek.js', './veri/yuzler.js', './veri/armalar.js',
-  './motor/temel.js', './motor/lig.js', './motor/mac.js', './motor/kulup.js', './motor/transfer.js', './motor/hafta.js', './motor/elmas.js', './motor/sezon.js',
-  './ekran/cizim.js', './ekran/ortak.js', './ekran/cekirdek.js', './ekran/ses.js', './ekran/ana.js', './ekran/takim.js', './ekran/maclar.js', './ekran/transfer.js', './ekran/kulup.js', './ekran/mac.js', './ekran/sezon.js', './ekran/yardim.js', './ekran/profil.js', './ekran/basla.js'];
+const CACHE = 'futbol-menajeri-2-v2';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // sesler ilk çalındıklarında önbelleğe girer
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -19,6 +16,8 @@ self.addEventListener('fetch', e => {
     fetch(e.request)
       .then(res => {
         if (res.status === 200) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {}); }
+        // sunucu geçici hata verirse telefondaki kopya açılır
+        if (res.status >= 500) return caches.match(e.request, { ignoreSearch: true }).then(r => r || res);
         return res;
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./index.html')))
