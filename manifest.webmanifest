@@ -1,6 +1,6 @@
 {
-  "name": "Futbol Menajeri",
-  "short_name": "Menajer",
+  "name": "Usta Menajer: Futbol",
+  "short_name": "Usta Menajer",
   "description": "Kariyer modlu futbol menajerlik oyunu",
   "lang": "tr",
   "start_url": "./index.html",
